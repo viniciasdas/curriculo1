@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinicius de Campos Franz – Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e4a;
+    --blue: #2563a8;
+    --sky: #4a90d9;
+    --accent: #c8a84b;
+    --light: #f4f7fb;
+    --muted: #6b7a8d;
+    --white: #ffffff;
+    --border: #dde4ee;
+    --green: #2e7d52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 48px 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
+
+  .avatar-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    color: var(--white);
+    letter-spacing: -1px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(37,99,168,.4);
+  }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 12px;
+  }
+
+  .profile-title {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-top: 4px;
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: rgba(255,255,255,.8);
+    word-break: break-all;
+  }
+
+  .contact-list li .icon {
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,.08);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: rgba(255,255,255,.6);
+    transition: all .2s;
+    text-decoration: none;
+    border: none; background: none;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,.08);
+    color: var(--white);
+  }
+
+  .nav-item.active {
+    color: var(--accent);
+    background: rgba(200,168,75,.1);
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.3);
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-dot {
+    background: var(--accent);
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.3);
+    font-weight: 500;
+    margin-bottom: -24px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 48px 52px;
+    overflow-y: auto;
+    max-width: 800px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    animation: fadeUp .35s ease forwards;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    font-weight: 300;
+    letter-spacing: .3px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    position: relative;
+    transition: box-shadow .2s, transform .2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(26,46,74,.08);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+
+  .badge {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: .3px;
+    flex-shrink: 0;
+  }
+
+  .badge-active {
+    background: rgba(46,125,82,.12);
+    color: var(--green);
+  }
+
+  .badge-blue {
+    background: rgba(37,99,168,.1);
+    color: var(--blue);
+  }
+
+  .badge-gold {
+    background: rgba(200,168,75,.12);
+    color: #9e7c1e;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--sky);
+    font-weight: 400;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .card-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* SKILLS CHIPS */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 6px;
+  }
+
+  .chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12.5px;
+    color: var(--navy);
+    font-weight: 400;
+    transition: all .18s;
+    cursor: default;
+  }
+
+  .chip:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+    transform: translateY(-1px);
+  }
+
+  .chip.tech { border-color: rgba(37,99,168,.3); color: var(--blue); }
+  .chip.tool { border-color: rgba(200,168,75,.3); color: #9e7c1e; }
+  .chip.soft { border-color: rgba(46,125,82,.3); color: var(--green); }
+
+  .skill-group-label {
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  .skill-group-label:first-child { margin-top: 0; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), transparent);
+    border-radius: 1px;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -20px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--blue);
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(37,99,168,.05), rgba(200,168,75,.05));
+    border: 1px solid rgba(37,99,168,.12);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+
+  .highlight-box p {
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* REF CARD */
+  .ref-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+
+  .ref-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .ref-name { font-size: 14.5px; font-weight: 500; color: var(--navy); }
+  .ref-role { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+  .ref-contact { font-size: 12.5px; color: var(--blue); }
+
+  /* PRINT BTN */
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    cursor: pointer;
+    margin-bottom: 32px;
+    transition: background .2s;
+  }
+  .print-btn:hover { background: var(--blue); }
+
+  @media print {
+    .sidebar { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    .main { padding: 20px; }
+    .section { display: block !important; }
+    .print-btn { display: none; }
+    .card:hover { transform: none; box-shadow: none; }
+  }
+
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; padding: 28px 20px; }
+    .main { padding: 28px 20px; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="avatar-ring">VF</div>
+      <div class="profile-name">Vinicius de Campos Franz</div>
+      <div class="profile-title">Engenharia Agronômica</div>
+    </div>
+
+    <div>
+      <div class="sidebar-label">Contato</div>
+      <ul class="contact-list" style="margin-top:18px">
+        <li><span class="icon">📍</span>Cascavel – PR</li>
+        <li><span class="icon">📞</span>(16) 98191-6439</li>
+        <li><span class="icon">✉️</span>viniciuscfranz@gmail.com</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="sidebar-label">Navegação</div>
+      <nav class="nav-menu" style="margin-top:18px">
+        <button class="nav-item active" onclick="show('objetivo')"><span class="nav-dot"></span>Objetivo</button>
+        <button class="nav-item" onclick="show('formacao')"><span class="nav-dot"></span>Formação</button>
+        <button class="nav-item" onclick="show('experiencia')"><span class="nav-dot"></span>Experiência</button>
+        <button class="nav-item" onclick="show('habilidades')"><span class="nav-dot"></span>Habilidades</button>
+        <button class="nav-item" onclick="show('cursos')"><span class="nav-dot"></span>Cursos</button>
+        <button class="nav-item" onclick="show('diferenciais')"><span class="nav-dot"></span>Diferenciais</button>
+        <button class="nav-item" onclick="show('referencias')"><span class="nav-dot"></span>Referências</button>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+
+    <!-- OBJETIVO -->
+    <div class="section active" id="objetivo">
+      <div class="section-title">Objetivo</div>
+      <div class="section-subtitle">O que estou buscando</div>
+      <div class="highlight-box">
+        <p>Estágio em Agronomia com atuação em atividades de campo, assistência técnica e acompanhamento de clientes estratégicos, com suporte à equipe comercial e rotinas administrativas.</p>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">Resumo</div>
+        <p class="card-text">Estudante de Engenharia Agronômica com atuação prática em campo e pesquisa da UEM. Experiência em coleta e análise de dados agrometeorológicos, manejo de culturas (soja e milho) e estudos aplicados ao sistema solo-planta-atmosfera.</p>
+        <p class="card-text" style="margin-top:10px">Durante a graduação participei em projetos envolvendo irrigação, monitoramento fisiológico de plantas e manejo de solo, com foco em aplicação prática e suporte à tomada de decisão no campo.</p>
+      </div>
+    </div>
+
+    <!-- FORMAÇÃO -->
+    <div class="section" id="formacao">
+      <div class="section-title">Formação Acadêmica</div>
+      <div class="section-subtitle">Graduação em andamento</div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Graduação em Engenharia Agronômica</div>
+            <div class="card-sub">Universidade Estadual de Maringá – Campus Umuarama</div>
+          </div>
+          <span class="badge badge-active">Em curso</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Ingresso: 2022</li>
+          <li>Previsão de conclusão: Dezembro de 2026</li>
+          <li>Participação ativa em grupos de pesquisa desde 2023</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- EXPERIÊNCIA -->
+    <div class="section" id="experiencia">
+      <div class="section-title">Experiência & Projetos</div>
+      <div class="section-subtitle">Grupos de pesquisa e atividades de campo</div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">GPEIA – Grupo de Pesquisa e Extensão em Irrigação e Agrometeorologia</div>
+            <div class="card-sub">Universidade Estadual de Maringá</div>
+          </div>
+          <span class="badge badge-active">2023 – Atual</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Atuação como projeto em iniciação científica desenvolvendo sensores para o monitoramento da transpiração de plantas utilizando sensores de fluxo de seiva, com coleta e análise de dados fisiológicos.</li>
+          <li>Colaboração em projeto sobre gestão da água em sistemas de semeadura direta, com participação em coleta e organização de dados.</li>
+          <li>Apoio em estudos de Integração Lavoura-Pecuária, avaliando impactos na qualidade física do solo e produtividade da soja.</li>
+          <li>Execução de atividades práticas e experimentais em campo.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">GESA – Grupo de Estudos em Soja no Arenito</div>
+            <div class="card-sub">Universidade Estadual de Maringá</div>
+          </div>
+          <span class="badge badge-active">2024 – Atual</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Monitoramento de pragas e doenças</li>
+          <li>Manejo da soja em solos arenosos</li>
+          <li>Estudos sobre integração lavoura-pecuária</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HABILIDADES -->
+    <div class="section" id="habilidades">
+      <div class="section-title">Habilidades</div>
+      <div class="section-subtitle">Técnicas, ferramentas e comportamentais</div>
+
+      <div class="card">
+        <div class="skill-group-label">Técnicas</div>
+        <div class="chips">
+          <span class="chip tech">Manejo de irrigação</span>
+          <span class="chip tech">Dados agrometeorológicos</span>
+          <span class="chip tech">Monitoramento fisiológico</span>
+          <span class="chip tech">Manejo de soja e milho</span>
+          <span class="chip tech">Fertilidade do solo</span>
+          <span class="chip tech">Adubação</span>
+        </div>
+
+        <div class="skill-group-label">Ferramentas</div>
+        <div class="chips">
+          <span class="chip tool">Excel (intermediário)</span>
+          <span class="chip tool">Pacote Office</span>
+          <span class="chip tool">Operação de drones agrícolas</span>
+        </div>
+
+        <div class="skill-group-label">Comportamentais</div>
+        <div class="chips">
+          <span class="chip soft">Disciplina</span>
+          <span class="chip soft">Consistência</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURSOS -->
+    <div class="section" id="cursos">
+      <div class="section-title">Cursos & Certificações</div>
+      <div class="section-subtitle">Formação complementar</div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Aplicação Aeroagrícola Remota (Drones)</div>
+            <div class="card-sub">Visiomap</div>
+          </div>
+          <span class="badge badge-blue">28 horas</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Micronutrientes</div>
+            <div class="card-sub">SolloNutri / ESALQ-USP</div>
+          </div>
+          <span class="badge badge-blue">24 horas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIFERENCIAIS -->
+    <div class="section" id="diferenciais">
+      <div class="section-title">Diferenciais</div>
+      <div class="section-subtitle">O que me destaca</div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Inglês Intermediário / Avançado</div>
+            <div class="card-sub">Escola Wizard – 5 anos de formação</div>
+          </div>
+          <span class="badge badge-gold">Idiomas</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Experiência Internacional – Canadá</div>
+            <div class="card-sub">Intercâmbio pela Wizard – 2022 (1 mês)</div>
+          </div>
+          <span class="badge badge-gold">Internacional</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERÊNCIAS -->
+    <div class="section" id="referencias">
+      <div class="section-title">Referências</div>
+      <div class="section-subtitle">Contato profissional</div>
+
+      <div class="ref-card">
+        <div class="ref-avatar">JP</div>
+        <div>
+          <div class="ref-name">Prof. Dr. João Paulo Francisco</div>
+          <div class="ref-role">Disciplina de Irrigação – Coordenador do GPEIA e GESA</div>
+          <div class="ref-contact">📞 (44) 9 9154-0470</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
